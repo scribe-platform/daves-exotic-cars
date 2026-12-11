@@ -18,9 +18,9 @@ export interface Props {
 // wondering why nobody replied. Failing the build is the cheap version of that.
 //
 // GitHub resolves an unset `vars.*` to an empty string rather than leaving it
-// undefined, so empty has to count as missing. Dev falls back to a *local*
-// admin, never production, so `npm run dev` needs no env file and still cannot
-// write to a real Client's database by omission.
+// undefined, so empty has to count as missing. Dev falls back to the *development*
+// environment on port 3060, which has its own database — not to port 3040,
+// which despite being localhost is bound to the production one.
 function scribeApiBase(): string {
   const configured = import.meta.env.PUBLIC_SCRIBE_API_URL?.trim();
   if (configured) return configured;
@@ -30,7 +30,7 @@ function scribeApiBase(): string {
         'this repo — it has no default in a production build, so this Site posts nowhere by accident.',
     );
   }
-  return 'http://localhost:3040';
+  return 'http://localhost:3060';
 }
 
 const {
